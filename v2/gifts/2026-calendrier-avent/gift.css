@@ -1,0 +1,214 @@
+/* Mini calendrier de l'Avent : une armoire pastel avec des portes de tailles différentes */
+
+body { background: linear-gradient(170deg, #e3f8ee 0%, #fde4ef 55%, #f3e6ff 100%); min-height: 100svh; }
+.backbar { position: absolute; }
+.in-viewer .backbar { display: none; }
+
+.advent { position: relative; padding: max(84px, env(safe-area-inset-top) + 70px) var(--band-x) 72px; overflow: hidden; }
+.in-viewer .advent { padding-top: 40px; }
+.is-embed .advent { padding-bottom: 48px; }
+.advent__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 70% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 40% 70%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 85% 60%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 10% 85%, #fff 50%, transparent 51%);
+  background-size: 260px 260px;
+  animation: snow 16s linear infinite;
+}
+@keyframes snow { to { background-position: 50px 260px; } }
+
+.advent__head { position: relative; max-width: 760px; margin: 0 auto 28px; text-align: center; }
+.advent__head h1 { font-size: clamp(38px, 7vw, 72px); }
+.advent__head h1 em { color: var(--c-pink-strong); font-weight: 500; }
+.advent__head .lead { margin: 10px auto 0; }
+.advent__next { margin-top: 14px; font-weight: 800; color: var(--c-ink-soft); min-height: 1.5em; }
+
+/* L'armoire */
+.cabinet {
+  position: relative;
+  max-width: 760px;
+  margin: 32px auto 0;
+  padding: clamp(12px, 2.4vw, 22px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #f7d9e8, #e6d4f2);
+  box-shadow: 0 30px 70px #8a4a7233, inset 0 2px 0 #fff9, inset 0 -6px 0 #d7b8cf;
+}
+
+.doors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(8, clamp(46px, 10vw, 74px));
+  gap: clamp(8px, 1.6vw, 14px);
+}
+.doors li { perspective: 900px; }
+
+/* Une porte */
+.door {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+}
+.door:focus-visible { outline: 3px solid var(--c-pink-strong); outline-offset: 3px; }
+
+/* Ce qu'on voit derrière la porte une fois ouverte */
+.door__inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  background: radial-gradient(circle at 50% 40%, #fffdf6, #fbe7f0 80%);
+  box-shadow: inset 0 6px 14px #b7809e44;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--c-ink-soft);
+}
+.door__inside svg { width: clamp(30px, 6vw, 46px); height: auto; }
+.doors li.is-big .door__inside svg { width: clamp(54px, 10vw, 80px); }
+
+/* Le battant */
+.door__leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, #ffffff66, transparent 45%),
+    var(--door);
+  box-shadow: 0 8px 18px #8a4a7233, inset 0 0 0 2px #ffffff80, inset 0 -4px 0 #00000012;
+  transform-origin: left center;
+  transition: transform .9s cubic-bezier(.3, 1.4, .5, 1), box-shadow .9s;
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+}
+.door__leaf::before {
+  /* Cadre intérieur, comme une vraie petite porte */
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  border: 2px dashed #ffffffaa;
+}
+.door__leaf::after {
+  /* Poignée */
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0003;
+}
+.door__num { position: relative; font-family: var(--f-title); font-weight: 700; font-size: clamp(26px, 5vw, 40px); color: var(--c-ink); line-height: 1; }
+.doors li.is-big .door__num { font-size: clamp(44px, 9vw, 76px); }
+.doors li.is-small .door__num { font-size: clamp(20px, 4vw, 32px); }
+.doors li.is-small .door__inside svg { width: clamp(24px, 5vw, 38px); }
+@media (max-width: 560px) { .doors li.is-small .door__leaf::after { display: none; } }
+.door__lock { position: absolute; left: 12px; bottom: 10px; width: 14px; height: 14px; color: #3d2c3e88; }
+
+.door.is-ready .door__leaf { animation: wiggle 4s ease-in-out infinite; animation-delay: var(--wig, 0s); }
+.door.is-ready .door__leaf .door__num::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: -6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-pink-strong);
+  box-shadow: 0 0 0 4px #ff8fab44;
+}
+@keyframes wiggle { 0%, 86%, 100% { transform: rotateY(0); } 90% { transform: rotateY(-14deg); } 95% { transform: rotateY(-4deg); } }
+.door.is-open .door__leaf { transform: rotateY(-108deg); box-shadow: -10px 8px 18px #8a4a7222; animation: none; }
+.door.is-locked { cursor: not-allowed; }
+
+/* Fenêtre d'une surprise */
+.surprise {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--sbg, var(--c-bg));
+  color: var(--sink, var(--c-ink));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.surprise[hidden] { display: none; }
+.surprise__gl, .surprise__ascii { position: absolute; inset: 0; width: 100%; height: 100%; }
+.surprise__ascii { display: none; }
+.surprise__card { position: relative; z-index: 1; display: none; width: min(88vw, 440px); margin-bottom: 26vh; }
+.surprise.is-card .surprise__card { display: block; }
+.surprise__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 60px max(5vw, 18px) max(28px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(transparent, var(--scap, #fff8fbee) 40%);
+}
+.surprise__cap small { font-weight: 800; opacity: .75; }
+.surprise__cap h2 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0; }
+.surprise__cap p { opacity: .85; margin: 0 auto 16px; max-width: 46ch; }
+
+/* Les cartes : petit mot, coupon, photo */
+.note {
+  background: #fff;
+  border-radius: 6px 6px 22px 22px;
+  padding: 34px 28px 30px;
+  box-shadow: var(--shadow-l);
+  font-family: var(--f-title);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  rotate: -2deg;
+  background-image: repeating-linear-gradient(transparent 0 30px, #f4dde8 30px 31px);
+}
+.coupon {
+  position: relative;
+  border-radius: 20px;
+  padding: 30px 26px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffc8dd, #cdb4db);
+  box-shadow: var(--shadow-l);
+  -webkit-mask: radial-gradient(circle 14px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 14px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.coupon small { display: block; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.coupon b { display: block; font-family: var(--f-title); font-size: 30px; line-height: 1.1; margin: 8px 0; }
+.coupon span { display: inline-block; margin-top: 10px; border-top: 2px dashed #3d2c3e55; padding-top: 10px; font-size: 14px; font-weight: 700; }
+.polaroid { background: #fff; padding: 14px 14px 52px; box-shadow: var(--shadow-l); rotate: 2deg; }
+.polaroid img, .polaroid .ph { width: 100%; aspect-ratio: 1; object-fit: cover; display: grid; place-items: center; background: linear-gradient(135deg, #ffe3ee, #e3f8ee); color: var(--c-ink-soft); font-weight: 800; }
+.surprise__card > * { animation: pop .7s var(--ease-back); }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+
+@media (max-width: 560px) {
+  .doors { grid-template-rows: repeat(8, clamp(44px, 13vw, 64px)); gap: 7px; }
+  .door__leaf::before { inset: 6px; }
+  .door__leaf::after { right: 8px; width: 6px; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent__snow, .door.is-ready .door__leaf { animation: none; }
+}

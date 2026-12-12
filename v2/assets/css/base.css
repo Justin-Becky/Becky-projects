@@ -1,0 +1,96 @@
+/* Base : reset, typographie, accessibilité */
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font: var(--fs-body)/1.55 var(--f-text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--f-title);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: var(--fs-h1); font-weight: 700; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: .4em 0; text-wrap: pretty; }
+em { font-family: var(--f-title); font-style: italic; }
+
+a { color: inherit; }
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--c-pink-strong);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px; top: -60px;
+  z-index: 100;
+  background: var(--c-ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  transition: top var(--dur-s);
+}
+.skip-link:focus { top: 12px; }
+
+/* Bandes pleine largeur de la page continue */
+.band { padding: var(--band-y) var(--band-x); position: relative; }
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+.lead { color: var(--c-ink-soft); max-width: 60ch; font-size: 18px; }
+.eyebrow {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+  margin-bottom: var(--sp-3);
+}
+
+/* Transitions entre les pages du site (Safari 18.2+, Chrome 126+) */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  @view-transition { navigation: none; }
+}
+
+/* Cadeau intégré dans l'accueil : la page prend la hauteur de son contenu */
+.is-embed body { min-height: 0 !important; }
+.is-embed .preview-flag, .is-embed .backbar { display: none !important; }

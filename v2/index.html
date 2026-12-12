@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pour Becky</title>
+  <meta name="description" content="Tous mes cadeaux pour toi, au même endroit.">
+  <meta name="theme-color" content="#ffe3ee">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pour Becky">
+
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <!-- Three.js est copié dans le site : pas de CDN, pas de build -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/js/vendor/three/three.module.js",
+      "three/addons/": "./assets/js/vendor/three/addons/"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="assets/js/vendor/three/three.core.js">
+  <link rel="modulepreload" href="assets/js/vendor/three/three.module.js">
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#occasions">Aller aux cadeaux</a>
+
+  <nav class="topnav" id="topnav" aria-label="Occasions">
+    <a class="topnav__home" href="#haut" aria-label="Revenir en haut">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="42" width="64" height="44" rx="8" fill="#ffc8dd"/><rect x="13" y="30" width="74" height="16" rx="6" fill="#ffb3cf"/><rect x="45" y="30" width="10" height="56" fill="#cdb4db"/><path d="M50 30c-6-12-22-14-20-4 1 5 12 5 20 4zm0 0c6-12 22-14 20-4-1 5-12 5-20 4z" fill="#cdb4db"/></svg>
+    </a>
+    <div class="topnav__links" id="topnav-links"></div>
+  </nav>
+
+  <header class="hero" id="haut">
+    <div class="hero__stage">
+      <canvas class="hero__canvas" id="gift-canvas" aria-hidden="true"></canvas>
+      <div class="hero__fallback" id="gift-fallback" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0e2"/><stop offset="1" stop-color="#ffb3cf"/></linearGradient></defs><ellipse cx="50" cy="91" rx="34" ry="4" fill="#c79ab433"/><rect x="18" y="42" width="64" height="46" rx="7" fill="url(#fg)"/><rect x="13" y="30" width="74" height="16" rx="6" fill="#ffb3cf"/><rect x="45" y="30" width="10" height="58" fill="#cdb4db"/><path d="M50 30c-7-14-25-16-23-4 1 6 14 6 23 4zm0 0c7-14 25-16 23-4-1 6-14 6-23 4z" fill="#cdb4db"/></svg>
+      </div>
+
+      <div class="hero__title" id="hero-title">
+        <h1>Pour <em>Becky</em></h1>
+      </div>
+
+      <div class="hero__reveal" id="hero-reveal" aria-hidden="true">
+      </div>
+
+      <div class="hero__hint" id="hero-hint">
+        <span>Fais défiler</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- À la une : les cadeaux marqués   °°   dans data/gifts.js -->
+    <section class="band une" id="a-la-une" aria-labelledby="une-title" hidden>
+      <div class="wrap">
+        <h2 id="une-title" class="visually-hidden">À la une</h2>
+        <div class="une__list" id="une-list"></div>
+      </div>
+    </section>
+
+    <!-- Les autres occasions, construites depuis data/gifts.js -->
+    <div id="occasions"></div>
+
+    <!-- L'ancien site complet -->
+    <section class="band archives" id="version-1" aria-labelledby="v1-title">
+      <div class="wrap archives__grid">
+        <div>
+          <span class="eyebrow">Archives</span>
+          <h2 id="v1-title">Version 1</h2>
+          <p class="lead">L'ancien version du site, comme ça il est encore là en souvenir</p>
+          <p class="archives__actions">
+            <button class="btn" type="button" id="open-v1">Ouvrir la Version 1</button>
+          </p>
+        </div>
+        <button class="oldsite reveal" type="button" id="open-v1-card" aria-label="Ouvrir la Version 1">
+          <span class="oldsite__bar"><i></i><i></i><i></i></span>
+          <img src="assets/img/covers/version-1.webp" alt="" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="footer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 3 13.3 3 9.6 3 7 5 5 7.5 5c1.8 0 3.4 1 4.5 2.6C13.1 6 14.7 5 16.5 5 19 5 21 7 21 9.6c0 3.7-3 6.8-9 10.9z"/></svg>
+    <p class="footer__note">Avec tout mon amour, Ju</p>
+    <p><a href="#haut">Remonter tout en haut</a></p>
+  </footer>
+</body>
+</html>

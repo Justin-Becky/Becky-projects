@@ -1,0 +1,61 @@
+# Le nouveau site est servi tel quel, sans build.
+[build]
+  publish = "."
+
+# Les anciennes adresses continuent de marcher : elles pointent vers la Version 1.
+# (Les liens que Becky a déjà ne cassent pas.)
+[[redirects]]
+  from = "/calendrier-de-noel/*"
+  to = "/legacy/v1/calendrier-de-noel/:splat"
+  status = 301
+[[redirects]]
+  from = "/cadeau-de-noel/*"
+  to = "/legacy/v1/cadeau-de-noel/:splat"
+  status = 301
+[[redirects]]
+  from = "/Saint-Valentin/*"
+  to = "/legacy/v1/Saint-Valentin/:splat"
+  status = 301
+[[redirects]]
+  from = "/cadeau-Saint-Valentin/*"
+  to = "/legacy/v1/cadeau-Saint-Valentin/:splat"
+  status = 301
+[[redirects]]
+  from = "/hydro-plante/*"
+  to = "/legacy/v1/hydro-plante/:splat"
+  status = 301
+[[redirects]]
+  from = "/training-plan-Jay/*"
+  to = "/legacy/v1/training-plan-Jay/:splat"
+  status = 301
+[[redirects]]
+  from = "/date_night/*"
+  to = "/legacy/v1/date_night/:splat"
+  status = 301
+[[redirects]]
+  from = "/easter/*"
+  to = "/legacy/v1/easter/:splat"
+  status = 301
+[[redirects]]
+  from = "/becky-mailbox/*"
+  to = "/legacy/v1/becky-mailbox/:splat"
+  status = 301
+
+# Cache : les polices, Three.js et les images changent rarement
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/js/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"

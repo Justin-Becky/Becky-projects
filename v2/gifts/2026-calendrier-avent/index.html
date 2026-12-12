@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mini calendrier de l'Avent, pour Becky</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e3f8ee">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="gift.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../assets/js/vendor/three/three.module.js",
+      "three/addons/": "../../assets/js/vendor/three/addons/"
+    }
+  }
+  </script>
+  <script type="module" src="gift.js"></script>
+</head>
+<body>
+  <a class="btn btn--soft backbar" id="backbar" href="../../#annee-2026">Retour</a>
+
+  <main class="advent">
+    <div class="advent__snow" aria-hidden="true"></div>
+    <header class="advent__head">
+      <span class="eyebrow">Noël 2026</span>
+      <h1>Mini calendrier de l'Avent</h1>
+    </header>
+
+    <div class="cabinet">
+      <ol class="doors" id="doors" aria-label="Les portes du calendrier"></ol>
+    </div>
+  </main>
+
+  <!-- Fenêtre d'une surprise -->
+  <div class="surprise" id="surprise" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
+    <canvas class="surprise__gl" id="s-gl" aria-hidden="true"></canvas>
+    <canvas class="surprise__ascii" id="s-ascii" aria-hidden="true"></canvas>
+    <div class="surprise__card" id="s-card"></div>
+    <div class="surprise__cap">
+      <small id="s-day"></small>
+      <h2 id="s-title"></h2>
+      <p id="s-text"></p>
+      <button class="btn" type="button" id="s-close">Fermer</button>
+    </div>
+  </div>
+</body>
+</html>
