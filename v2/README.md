@@ -78,3 +78,4 @@ Pour qu'un cadeau marche bien une fois intégré :
 ## Mise en ligne
 
 Le dossier `v2` se publie tel quel sur Netlify (dossier de publication : `.`). Aucun build.
+;jnzsdvad
