@@ -67,7 +67,7 @@ $("#doors").addEventListener("click", e => {
   if (!btn) return;
   const d = DOORS[btn.dataset.i];
   if (btn.classList.contains("is-locked")) {
-    toast(`Patience! Cette porte s'ouvre le ${formatDate(unlockOf(d))}.`);
+    toast(`Naughty! La porte du ${d.day} décembre est encore barrée.`, 3000);
     shake(btn);
     return;
   }
