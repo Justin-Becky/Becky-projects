@@ -22,7 +22,7 @@ import { reducedMotion } from "../../../../assets/js/core/motion.js";
 const CADEAUX = [
   { couleur: "bleu", x: 15, y: 90, taille: 19, titre: "Gifts v2", texte: "", photo: "cadeaux/photos/gifts-v2.webp" },
   { couleur: "rose", x: 85, y: 89, taille: 18, titre: "Sculpd", texte: "", photo: "cadeaux/photos/sculpd.webp" },
-  { couleur: "rouge", x: 31, y: 97, taille: 26, titre: "Christmas soc", texte: "", photo: "" },
+  { couleur: "rouge", x: 31, y: 97, taille: 26, titre: "Christmas soc", texte: "", photo: "cadeaux/photos/bas.png" },
   { couleur: "vert", x: 70, y: 98, taille: 24, titre: "Heart QR code", texte: "", photo: "cadeaux/photos/qr-coeur-liste.png" },
   { couleur: "violet", x: 50, y: 100, taille: 17, titre: "Mini calendrier de l'avent", texte: "", photo: "cadeaux/photos/mini-calendrier.webp" }
 ];
