@@ -22,7 +22,6 @@
 .scene { grid-area: scene; position: relative; min-height: 0; perspective: 1100px; }
 .bas { grid-area: bas; text-align: center; padding-top: 12px; }
 
-.titre small { font-weight: 800; opacity: .7; letter-spacing: .04em; }
 .titre h1 {
   margin: 4px 0 0;
   font-family: var(--f-title);
@@ -30,12 +29,6 @@
   font-size: clamp(28px, 7vw, 54px);
   line-height: 1.1;
   text-shadow: 0 6px 30px #0a0c2a99;
-}
-.consigne {
-  margin: 6px 0 0;
-  font-weight: 700;
-  color: #ffe6a8;
-  opacity: .9;
 }
 .btn--blanc { background: #fff; color: var(--nuit); }
 
@@ -327,7 +320,9 @@
   display: grid;
   place-items: center;
 }
-.carte__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Avec une photo : la carte prend la forme de la photo, sans la couper */
+.carte__image:has(img) { aspect-ratio: auto; }
+.carte__image img { width: 100%; height: auto; max-height: 46svh; object-fit: contain; display: block; }
 .carte__vide { font-family: var(--f-title); font-style: italic; font-size: 18px; color: var(--c-ink-soft); padding: 20px; }
 .carte h2 { font-family: var(--f-title); font-weight: 500; font-size: 26px; margin: 14px 0 4px; }
 .carte__texte { margin: 0; color: var(--c-ink-soft); }

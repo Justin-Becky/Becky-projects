@@ -12,7 +12,7 @@
 // sans se chevaucher : si tu changes une porte, ajuste ses voisines.
 
 export const OPEN_HOUR = "00:01"; // heure du Québec où chaque porte se débloque
-export const MONTH = "2026-12";
+export const MONTH = "2026-11";
 
 export const DOORS = [
   { day: 24, dossier: "porte-8", x: 1, y: 1, w: 3, h: 4, color: "#ffc8dd" },

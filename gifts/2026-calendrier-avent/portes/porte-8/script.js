@@ -20,11 +20,11 @@ import { reducedMotion } from "../../../../assets/js/core/motion.js";
 // <couleur>-couvercle.webp et <couleur>-ouverte.webp.
 // ------------------------------------------------------------------
 const CADEAUX = [
-  { couleur: "bleu", x: 15, y: 90, taille: 19, titre: "Cadeau 1", texte: "", photo: "" },
-  { couleur: "rose", x: 85, y: 89, taille: 18, titre: "Cadeau 2", texte: "", photo: "" },
-  { couleur: "rouge", x: 31, y: 97, taille: 26, titre: "Cadeau 3", texte: "", photo: "" },
-  { couleur: "vert", x: 70, y: 98, taille: 24, titre: "Cadeau 4", texte: "", photo: "" },
-  { couleur: "violet", x: 50, y: 100, taille: 17, titre: "Cadeau 5", texte: "", photo: "" }
+  { couleur: "bleu", x: 15, y: 90, taille: 19, titre: "Gifts v2", texte: "", photo: "cadeaux/photos/gifts-v2.webp" },
+  { couleur: "rose", x: 85, y: 89, taille: 18, titre: "Sculpd", texte: "", photo: "cadeaux/photos/sculpd.webp" },
+  { couleur: "rouge", x: 31, y: 97, taille: 26, titre: "Christmas soc", texte: "", photo: "" },
+  { couleur: "vert", x: 70, y: 98, taille: 24, titre: "Heart QR code", texte: "", photo: "cadeaux/photos/qr-coeur-liste.png" },
+  { couleur: "violet", x: 50, y: 100, taille: 17, titre: "Mini calendrier de l'avent", texte: "", photo: "cadeaux/photos/mini-calendrier.webp" }
 ];
 
 // Lumières de la guirlande (en % de l'image du sapin), pour les faire scintiller
@@ -63,7 +63,7 @@ function placerCadeaux() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cadeau";
-    b.setAttribute("aria-label", `Ouvrir le cadeau ${i + 1}`);
+    b.setAttribute("aria-label", `Ouvrir le cadeau : ${c.titre}`);
     b.style.cssText = `--x:${c.x}%;--y:${c.y}%;--t:${c.taille}%;--z:${Math.round((c.y - 80) * 3)}px;--delai:${hasard(0, 5).toFixed(1)}s`;
     const img = document.createElement("img");
     img.alt = "";
@@ -338,6 +338,8 @@ function boucle(t) {
 }
 
 if (await initPorte()) {
+  // Le bouton dit toujours « Fermer », même quand la page est ouverte seule
+  document.querySelector("[data-fermer]").textContent = "Fermer";
   placerCadeaux();
   if (reducedMotion) document.body.classList.add("calme");
   else {
