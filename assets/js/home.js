@@ -18,7 +18,7 @@ await initPreview();
 function tryOpen(gift, el) {
   const state = stateOf(gift.unlockAt);
   if (state === "locked") {
-    toast(`« ${gift.title} » s'ouvre le ${formatDate(gift.unlockAt)}. Encore un peu de patience.`);
+    toast(`« ${gift.lockedTitle || gift.title} » s'ouvre le ${formatDate(gift.unlockAt)}. Encore un peu de patience.`);
     shake(el);
     return;
   }

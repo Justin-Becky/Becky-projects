@@ -40,7 +40,7 @@ export function cardHTML(gift, { label = "", tint = "", showLike = true } = {}) 
         ${locked ? `<div class="lock"><span>${UI.lock}${esc(formatDate(gift.unlockAt))}</span></div>` : ""}
       </div>
       <div class="card__body">
-        <h3>${esc(gift.title)}</h3>
+       <h3>${esc(locked && gift.lockedTitle ? gift.lockedTitle : gift.title)}</h3>
         <p>${esc(locked ? "Encore un peu de patience..." : gift.text)}</p>
         <div class="card__meta">${chips}</div>
       </div>

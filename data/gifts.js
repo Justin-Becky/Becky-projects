@@ -76,6 +76,20 @@ export const GIFTS = [
     cover: "assets/img/covers/2026-mini_-calendrier_de-lavent.png",
   },
 
+  {
+    id: "2026-activites-fetes",
+    occasion: "noel-2026",
+    title: "Nos activités des fêtes",
+    text: "Une liste d'activités pour cet hiver",
+    href: "gifts/2026-activites-fetes/",
+    icon: "tree",
+    colors: ["#ffc8dd", "#e3d3ee"],
+    version: "v2",
+    cover: "assets/img/covers/2026-activites-fetes.webp?v=2",
+    unlockAt: "2026-12-25T00:00",
+    lockedTitle: "Une surprise",
+  },
+
   // Anniversaire 2026
   {
     id: "2026-mailbox",

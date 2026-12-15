@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nos activités des fêtes, pour Becky</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fde4ef">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="gift.css">
+  <script type="module" src="gift.js"></script>
+</head>
+<body>
+  <a class="btn btn--soft backbar" href="../../#annee-2026">Retour</a>
+
+  <main class="fetes">
+    <div class="fetes__snow" aria-hidden="true"></div>
+
+    <header class="fetes__head">
+      <h1>Nos activités <em>des fêtes</em></h1>
+      <p class="lead">Une liste d'activités pour cet hiver. Click sur l'étiquette quand c'est fait.</p>
+    </header>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress__bar"><span id="barre"></span></div>
+      <p class="progress__text" id="compte">0 sur 15</p>
+    </div>
+
+    <ol class="tags" id="liste" aria-label="Les activités"></ol>
+
+    <p class="fetes__done" id="bravo" hidden>Tout est coché. Meilleur temps des fêtes au monde</p>
+  </main>
+</body>
+</html>
