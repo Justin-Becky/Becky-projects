@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte 4 : On se fait une date?</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../../assets/css/components.css">
+  <link rel="stylesheet" href="../commun/porte.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <!-- Petits coeurs et flocons qui flottent doucement derrière la carte -->
+  <div class="fond" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="carte" aria-live="polite">
+      <!-- Une barre par étape, remplie par script.js -->
+      <div class="progres" aria-hidden="true"></div>
+      <button class="retour" type="button" hidden>← retour</button>
+
+      <!-- Le contenu de chaque étape est construit par script.js -->
+      <div class="etape"></div>
+    </section>
+
+    <button class="btn btn--soft fermer" type="button" data-fermer>Fermer</button>
+  </main>
+
+  <!-- Petit calendrier avec le jour de la date encerclé -->
+  <div class="voile" hidden>
+    <div class="mini-cal" role="dialog" aria-modal="true" aria-labelledby="mc-titre">
+      <small>Notre date</small>
+      <h2 id="mc-titre"></h2>
+      <div class="mc-grille"></div>
+      <p class="mc-texte"></p>
+      <button class="btn btn--pink" type="button" data-ok>On se voit là ♥</button>
+    </div>
+  </div>
+</body>
+</html>

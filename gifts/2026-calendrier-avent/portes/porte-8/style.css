@@ -1,0 +1,365 @@
+/* Porte 8 (24 décembre) : sapin de Noël style jeu vidéo, cadeaux à ouvrir */
+
+:root {
+  --sbg: radial-gradient(90% 65% at 60% 45%, #3a3f8f 0%, #262a6b 45%, #141634 100%);
+  --sink: #fff;
+  --nuit: #1b1f4a;
+}
+
+/* Mise en page : titre en haut, sapin au centre, bouton en bas.
+   Sur grand écran, le texte passe à gauche et le sapin à droite. */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template: "titre" auto "scene" 1fr "bas" auto / 1fr;
+  padding: max(18px, env(safe-area-inset-top)) max(5vw, 18px) max(18px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.titre { grid-area: titre; text-align: center; }
+.scene { grid-area: scene; position: relative; min-height: 0; perspective: 1100px; }
+.bas { grid-area: bas; text-align: center; padding-top: 12px; }
+
+.titre small { font-weight: 800; opacity: .7; letter-spacing: .04em; }
+.titre h1 {
+  margin: 4px 0 0;
+  font-family: var(--f-title);
+  font-weight: 400;
+  font-size: clamp(28px, 7vw, 54px);
+  line-height: 1.1;
+  text-shadow: 0 6px 30px #0a0c2a99;
+}
+.consigne {
+  margin: 6px 0 0;
+  font-weight: 700;
+  color: #ffe6a8;
+  opacity: .9;
+}
+.btn--blanc { background: #fff; color: var(--nuit); }
+
+@media (min-width: 820px) and (min-aspect-ratio: 1/1) {
+  .page {
+    grid-template: ". scene" 1fr "titre scene" auto "bas scene" auto ". scene" 1fr / minmax(300px, 1fr) 1.25fr;
+    column-gap: 3vw;
+    padding-left: 7vw;
+  }
+  .titre, .bas { text-align: left; }
+  .bas { padding-top: 26px; }
+}
+
+/* Le monde : sapin + cadeaux, qui penche en 3D (taille posée par script.js) */
+.monde {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--l, 300px);
+  height: var(--h, 366px);
+  margin: calc(var(--h, 366px) / -2) 0 0 calc(var(--l, 300px) / -2);
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -4deg));
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le sapin occupe le haut du monde */
+.sapin {
+  position: absolute;
+  left: 14%;
+  top: 0;
+  width: 72%;
+  aspect-ratio: 640 / 1016;
+}
+.couche { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Effet 3D : le sapin est redessiné en relief dans le canevas (voir script.js).
+   Si WebGL n'est pas là, on garde l'image simple. */
+.relief { display: none; }
+.en-relief .relief { display: block; }
+.en-relief .photo { display: none; }
+
+/* Ombre douce derrière le sapin */
+.ombre {
+  filter: brightness(0) blur(14px);
+  opacity: .45;
+  translate: 0 14px;
+}
+
+/* Lueur chaude derrière le sapin */
+.lueur {
+  position: absolute;
+  inset: 4% -6% 10%;
+  background: radial-gradient(closest-side, #ffd27a66, #ff9e5a2a 55%, transparent);
+  filter: blur(8px);
+  animation: pulser 4s ease-in-out infinite alternate;
+}
+@keyframes pulser { from { opacity: .6; scale: .96; } to { opacity: 1; scale: 1.04; } }
+
+/* Sol enneigé sous le sapin */
+.sol {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -3%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #f4f6ff 0%, #dfe5ff 45%, #b9c3f055 75%, transparent);
+  opacity: .9;
+  transform: translateZ(-10px);
+}
+
+/* Lumières de la guirlande qui scintillent */
+.lumieres i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 9%;
+  aspect-ratio: 1;
+  margin: -4.5% 0 0 -4.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff8d0, #ffd85acc 30%, #ffb43a44 60%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: scintiller var(--duree) ease-in-out var(--delai) infinite;
+}
+@keyframes scintiller {
+  0%, 100% { opacity: 0; scale: .6; }
+  50% { opacity: 1; scale: 1; }
+}
+
+/* L'étoile brille doucement */
+.etoile {
+  position: absolute;
+  left: 50%;
+  top: 7.5%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff4c2aa, #ffd25a44 45%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: briller 3s ease-in-out infinite alternate;
+}
+@keyframes briller { from { opacity: .5; scale: .85; } to { opacity: 1; scale: 1.1; } }
+
+/* Les cadeaux sous le sapin (position et taille posées par script.js) */
+.cadeaux { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.cadeau {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(100% - var(--y));
+  width: var(--t);
+  aspect-ratio: 650 / 697;
+  translate: -50% 0;
+  transform: translateZ(var(--z));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.cadeau img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  filter: drop-shadow(0 6px 6px #0a0c2a66);
+}
+/* Ombre au sol */
+.cadeau::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #1b1f4a88, transparent);
+}
+.cadeau:focus-visible { outline: 3px solid #ffe6a8; outline-offset: 4px; border-radius: 12px; }
+/* Les cadeaux se dandinent un peu, chacun à son rythme */
+.cadeau img { animation: dandiner 5s ease-in-out var(--delai) infinite; transform-origin: 50% 100%; }
+@keyframes dandiner {
+  0%, 84%, 100% { rotate: 0deg; }
+  88% { rotate: -3deg; }
+  92% { rotate: 3deg; }
+  96% { rotate: -1.5deg; }
+}
+
+/* Ouverture d'un cadeau : plein écran par-dessus le sapin */
+.ouverture {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+}
+.ouverture[hidden] { display: none; }
+.voile {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 50%, #2d3280ee, #0d0f2bf5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: apparaitre .4s ease both;
+}
+@keyframes apparaitre { from { opacity: 0; } }
+
+.grand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vw, 300px, 38svh);
+  aspect-ratio: 650 / 697;
+  translate: -50% -50%;
+  transition: top .8s var(--ease-back, cubic-bezier(.34, 1.56, .64, 1)), scale .8s ease;
+  animation: arriver .55s var(--ease-back, cubic-bezier(.34, 1.56, .64, 1)) both;
+}
+@keyframes arriver { from { scale: .3; opacity: 0; } }
+.grand img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-couvercle { height: auto !important; bottom: auto !important; }
+.g-ouverte, .g-couvercle { opacity: 0; }
+
+/* 1. La boîte tremble */
+.secoue .g-boite { animation: trembler .7s ease-in-out both; transform-origin: 50% 90%; }
+@keyframes trembler {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  15% { rotate: -6deg; scale: 1.03 .97; }
+  30% { rotate: 6deg; }
+  45% { rotate: -5deg; scale: .97 1.04; }
+  60% { rotate: 4deg; }
+  75% { rotate: -2deg; scale: 1.04 .96; }
+}
+
+/* 2. Le couvercle s'envole, la lumière sort de la boîte */
+.ouvert .g-boite { opacity: 0; }
+.ouvert .g-ouverte { opacity: 1; }
+.ouvert .g-couvercle { opacity: 1; animation: envoler 1.1s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes envoler {
+  0% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -35%; rotate: -4deg; }
+  80% { opacity: 1; }
+  100% { translate: 85% -150%; rotate: 28deg; opacity: 0; }
+}
+.rayons {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 260%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff7d6 0%, #ffe08acc 18%, #ffc85a55 40%, transparent 70%),
+    repeating-conic-gradient(from 0deg, #ffe7a055 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
+  mask: radial-gradient(closest-side, #000 30%, transparent);
+  opacity: 0;
+  scale: .2;
+}
+.ouvert .rayons { animation: rayonner .9s ease-out forwards, tourner 24s linear infinite; }
+@keyframes rayonner { to { opacity: 1; scale: 1; } }
+@keyframes tourner { to { rotate: 1turn; } }
+
+/* Petites étincelles qui jaillissent */
+.etincelles { position: absolute; left: 50%; top: 40%; }
+.etincelles i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  background: #ffe9a0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+.ouvert .etincelles i { animation: jaillir 1.2s cubic-bezier(.15, .7, .3, 1) var(--delai) forwards; }
+@keyframes jaillir {
+  0% { opacity: 1; translate: 0 0; scale: .4; }
+  70% { opacity: 1; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); scale: 1.4; rotate: 180deg; }
+}
+
+/* 3. Le contenu sort de la boîte, la boîte descend un peu */
+.montre .grand { top: 80%; scale: .6; }
+.contenu {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(86vw, 380px);
+  margin-bottom: 14svh;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 30vh;
+  scale: .3;
+}
+.montre .contenu {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 0;
+  scale: 1;
+  transition: translate .8s var(--ease-back, cubic-bezier(.34, 1.56, .64, 1)), scale .8s var(--ease-back, cubic-bezier(.34, 1.56, .64, 1)), opacity .3s ease;
+}
+.carte {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fffdf7;
+  color: var(--c-ink);
+  border-radius: 22px;
+  padding: 14px 14px 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px #05061a99, 0 0 0 4px #ffd66b inset;
+  rotate: -1.5deg;
+}
+.carte__image {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #ffe3ec, #e3e6ff);
+  display: grid;
+  place-items: center;
+}
+.carte__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte__vide { font-family: var(--f-title); font-style: italic; font-size: 18px; color: var(--c-ink-soft); padding: 20px; }
+.carte h2 { font-family: var(--f-title); font-weight: 500; font-size: 26px; margin: 14px 0 4px; }
+.carte__texte { margin: 0; color: var(--c-ink-soft); }
+.carte__texte:empty { display: none; }
+
+/* Neige qui tombe : petits flocons derrière, gros flous devant */
+.neige {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.neige--fond { z-index: 0; }
+.neige--avant { z-index: 2; }
+.flocon {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: var(--t);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 40%, #ffffff00 72%);
+  filter: blur(var(--flou));
+  opacity: var(--o);
+  animation: tomber var(--duree) linear var(--delai) infinite;
+}
+@keyframes tomber {
+  to { transform: translate(var(--dx), calc(100svh + 80px)); }
+}
+
+/* Mouvement réduit : rien ne bouge, le cadeau s'ouvre d'un coup */
+.calme *, .calme *::before { animation: none !important; transition: none !important; }
+.calme .neige, .calme .lumieres, .calme .etincelles { display: none; }
+.calme .ouvert .g-couvercle { opacity: 0; }
+.calme .ouvert .rayons { opacity: 1; scale: 1; }

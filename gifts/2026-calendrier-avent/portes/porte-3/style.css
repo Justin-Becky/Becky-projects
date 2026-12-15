@@ -1,0 +1,164 @@
+/* Porte 3 (19 décembre) : bouquet de roses rouges sur fond framboise */
+
+:root {
+  --sbg: radial-gradient(90% 70% at 62% 42%, #d4155c 0%, #b00c4d 42%, #7c0636 100%);
+  --sink: #fff;
+  --framboise: #a50a48;
+}
+
+/* Mise en page : titre en haut, bouquet au centre, texte et boutons en bas.
+   Sur grand écran, le texte passe à gauche et le bouquet à droite. */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template: "titre" auto "scene" 1fr "bas" auto / 1fr;
+  padding: max(18px, env(safe-area-inset-top)) max(5vw, 18px) max(18px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.titre { grid-area: titre; text-align: center; }
+.scene { grid-area: scene; position: relative; min-height: 0; perspective: 1000px; }
+.bas { grid-area: bas; text-align: center; }
+
+.titre h1 {
+  margin: 8px 0 0;
+  font-family: var(--f-title);
+  font-weight: 300;
+  font-size: clamp(24px, 6.4vw, 50px);
+  line-height: 1.15;
+  max-width: 20ch;
+  margin-inline: auto;
+  text-shadow: 0 6px 30px #5a002855;
+}
+.signature {
+  margin: 6px 0 0;
+  font-family: var(--f-title);
+  font-style: italic;
+  font-size: clamp(20px, 4.6vw, 32px);
+  color: #ffd3e0;
+}
+.coeur {
+  display: inline-block;
+  font-size: .7em;
+  color: #ff8fb1;
+  animation: battre 1.6s ease-in-out infinite;
+}
+@keyframes battre { 0%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: 1; } 45% { scale: 1.15; } }
+.bas { padding-top: 14px; }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn--blanc { background: #fff; color: var(--framboise); }
+.btn--contour { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #ffffffaa; }
+
+@media (min-width: 820px) and (min-aspect-ratio: 1/1) {
+  .page {
+    grid-template: ". scene" 1fr "titre scene" auto "bas scene" auto ". scene" 1fr / minmax(300px, 1fr) 1.25fr;
+    column-gap: 3vw;
+    padding-left: 7vw;
+  }
+  .titre, .bas { text-align: left; }
+  .titre h1 { margin-inline: 0; }
+  .bas { padding-top: 26px; }
+  .actions { justify-content: flex-start; }
+}
+
+/* Le bouquet (taille posée par script.js pour garder les proportions de la photo) */
+.bouquet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--l, 300px);
+  height: var(--h, 363px);
+  margin: calc(var(--h, 363px) / -2) 0 0 calc(var(--l, 300px) / -2);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg));
+}
+
+/* Effet 3D : la photo est redessinée en relief dans le canevas (voir script.js).
+   Si WebGL n'est pas là, on garde la photo simple. */
+.relief { display: none; }
+.en-relief .relief { display: block; }
+.en-relief .photo { display: none; }
+
+/* Ombre douce sous le bouquet (une copie floue et sombre de la photo, immobile) */
+.ombre {
+  filter: brightness(0) blur(16px);
+  opacity: .4;
+  translate: 0 22px;
+}
+.bouge, .couche { position: absolute; inset: 0; width: 100%; height: 100%; }
+.couche { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Lueur rose derrière le bouquet */
+.lueur {
+  position: absolute;
+  inset: 8% 4% 18%;
+  background: radial-gradient(closest-side, #ff7aa8aa, #ff4d8a33 55%, transparent);
+  filter: blur(10px);
+  opacity: .7;
+}
+
+/* La lueur respire doucement */
+.lueur { animation: pulser 4s ease-in-out infinite alternate; }
+@keyframes pulser { from { opacity: .55; scale: .96; } to { opacity: .85; scale: 1.04; } }
+
+/* Un reflet de lumière glisse sur le satin et le papier, de temps en temps */
+.reflet {
+  -webkit-mask: url("bouquet.webp") center / 100% 100% no-repeat;
+  mask: url("bouquet.webp") center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 35%, #ffffff70 48%, #ffffffaa 50%, #ffffff70 52%, transparent 65%) -150% 0 / 250% 100% no-repeat;
+  mix-blend-mode: soft-light;
+}
+.reflet { animation: briller 7s ease-in-out 1.5s infinite; }
+@keyframes briller {
+  0% { background-position: -150% 0; }
+  30%, 100% { background-position: 250% 0; }
+}
+
+/* Il flotte doucement */
+.bouge { animation: flotter 6s ease-in-out infinite alternate; }
+@keyframes flotter {
+  from { translate: 0 -6px; rotate: -1.2deg; }
+  to { translate: 0 6px; rotate: 1.2deg; }
+}
+
+/* Pétales qui flottent : une couche derrière, une couche floue devant */
+.pluie {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pluie--fond { z-index: 0; }
+.pluie--avant { z-index: 2; }
+.petale-vol {
+  position: absolute;
+  top: -60px;
+  left: var(--x);
+  width: var(--t);
+  height: calc(var(--t) * .78);
+  filter: blur(var(--flou));
+  animation: tomber var(--duree) linear var(--delai) infinite;
+}
+.petale-vol::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 85% 10% 85% 10%;
+  background: radial-gradient(120% 120% at 20% 20%, #ff5468, #d0122e 45%, #7a0016);
+  box-shadow: inset -3px -3px 6px #4a000f66, inset 2px 2px 4px #ff8a9866;
+  animation: tourner calc(var(--duree) / 3.5) ease-in-out infinite alternate;
+}
+@keyframes tomber {
+  to { transform: translate(var(--dx), calc(100svh + 120px)) rotate(var(--rot)); }
+}
+@keyframes tourner {
+  from { transform: rotateX(10deg) rotateY(0) rotate(0); }
+  to { transform: rotateX(65deg) rotateY(55deg) rotate(40deg) translateX(20px); }
+}
+
+/* Mouvement réduit : rien ne bouge */
+.calme *, .calme *::before { animation: none !important; }
+.calme .pluie { display: none; }

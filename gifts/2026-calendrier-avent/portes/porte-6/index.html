@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte 6 : Un coeur fait de petits coeurs</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff4f7">
+  <link rel="icon" href="../../../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../../assets/css/components.css">
+  <link rel="stylesheet" href="../commun/porte.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <!-- La scène : le petit bonhomme, le grand coeur et le mot, tout en SVG (rempli par script.js) -->
+  <svg class="scene" viewBox="0 0 400 560" role="img" aria-label="Un petit bonhomme dessiné à la main pointe du doigt. Des petits coeurs rouges apparaissent un par un et forment un grand coeur, puis les mots Je t'aime apparaissent.">
+    <defs>
+      <symbol id="petit-coeur" viewBox="-12 -11 24 22">
+        <path d="M0 9.5C-3 7-11 2-11-4.2-11-8 -8.3-10.5-5.4-10.5-3-10.5-1.2-9.1 0-7.2 1.2-9.1 3-10.5 5.4-10.5 8.3-10.5 11-8 11-4.2 11 2 3 7 0 9.5Z"/>
+      </symbol>
+      <linearGradient id="rouge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff4f6f"/>
+        <stop offset="1" stop-color="#d3123b"/>
+      </linearGradient>
+      <filter id="lueur" x="-40%" y="-80%" width="180%" height="260%">
+        <feGaussianBlur stdDeviation="9"/>
+      </filter>
+    </defs>
+    <g class="grand-coeur"></g>
+    <g class="mot">
+      <ellipse class="mot__lueur" cx="200" cy="333" rx="120" ry="22" filter="url(#lueur)"/>
+      <text class="mot__texte" x="200" y="347" text-anchor="middle"></text>
+    </g>
+    <g class="bonhomme" transform="translate(14 376) scale(1.15)"></g>
+  </svg>
+
+  <div class="porte__cap">
+    <div class="mots">
+      <h1>Tous ses petits coeurs sont pour toi</h1>
+      <p class="signature">Ju <span class="coeur" aria-hidden="true">♥</span></p>
+    </div>
+    <button class="btn" type="button" data-fermer>Fermer</button>
+  </div>
+</body>
+</html>

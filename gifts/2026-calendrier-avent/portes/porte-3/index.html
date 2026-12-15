@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte 3 : Un bouquet qui ne meurt jamais</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a50a48">
+  <link rel="preload" href="bouquet.webp" as="image">
+  <link rel="preload" href="profondeur.webp" as="image">
+  <link rel="icon" href="../../../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../../assets/css/components.css">
+  <link rel="stylesheet" href="../commun/porte.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <!-- Pétales derrière le bouquet -->
+  <div class="pluie pluie--fond" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="titre">
+      <h1>Un bouquet de fleures qui ne meurent jamais, remplis de mon amour sans fin</h1>
+      <p class="signature">Ju <span class="coeur" aria-hidden="true">♥</span></p>
+    </header>
+
+    <!-- Le bouquet : la photo en relief (WebGL + carte de profondeur) -->
+    <div class="scene">
+      <div class="lueur" aria-hidden="true"></div>
+      <div class="bouquet" role="img" aria-label="Un bouquet de roses rouges et de gypsophile dans du papier blanc, noué d'un ruban de satin rouge">
+        <div class="bouge">
+          <img class="couche ombre" src="bouquet.webp" alt="" draggable="false">
+          <img class="couche photo" src="bouquet.webp" alt="" draggable="false">
+          <canvas class="couche relief"></canvas>
+          <div class="couche reflet"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bas">
+      <div class="actions">
+        <button class="btn btn--blanc" type="button" data-fermer>Fermer</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Gros pétales flous devant le bouquet -->
+  <div class="pluie pluie--avant" aria-hidden="true"></div>
+</body>
+</html>

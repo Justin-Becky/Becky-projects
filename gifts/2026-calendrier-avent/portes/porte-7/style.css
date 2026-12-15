@@ -1,0 +1,55 @@
+/* Porte 7 (23 décembre) : lettre d'amour en caractères, une rose en sort */
+
+:root {
+  --sbg: #000;
+  --sink: #fff;
+  --scap: #000000f0;
+}
+
+/* Le canevas couvre tout l'écran, la scène est placée par script.js */
+.lettre {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lettre.cliquable { cursor: pointer; }
+
+.porte__cap { padding-top: 40px; }
+.porte__cap h1 {
+  font-weight: 400;
+  font-size: clamp(24px, 6vw, 36px);
+  text-shadow: 0 0 18px #ff4d6d66;
+}
+.signature {
+  margin: 2px 0 14px;
+  font-family: var(--f-title);
+  font-style: italic;
+  font-size: clamp(18px, 4.4vw, 26px);
+  color: #ffc9b8;
+}
+.coeur {
+  display: inline-block;
+  font-size: .7em;
+  color: #ff3b5c;
+  animation: battre 1.6s ease-in-out infinite;
+}
+@keyframes battre { 0%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: 1; } 45% { scale: 1.15; } }
+
+/* Les mots apparaissent quand la rose est épanouie */
+.mots {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 1.6s ease, translate 1.6s ease;
+}
+.vu .mots { opacity: 1; translate: 0 0; }
+
+/* Bouton discret qui garde l'ambiance de nuit */
+.btn--nuit {
+  background: transparent;
+  color: #ffe9e0;
+  box-shadow: inset 0 0 0 1.5px #ffb4a888, 0 0 16px #ff4d6d22;
+}

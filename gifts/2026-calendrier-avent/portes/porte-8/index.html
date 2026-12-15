@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte 8 : Le sapin aux cadeaux</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b1f4a">
+  <link rel="preload" href="sapin.webp" as="image">
+  <link rel="preload" href="sapin-profondeur.webp" as="image">
+  <link rel="icon" href="../../../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../../assets/css/components.css">
+  <link rel="stylesheet" href="../commun/porte.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <!-- Neige derrière le sapin -->
+  <div class="neige neige--fond" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="titre">
+      <small data-jour></small>
+      <h1>Joyeux Noël, mon amour</h1>
+      <p class="consigne">Touche un cadeau pour l'ouvrir</p>
+    </header>
+
+    <!-- Le sapin en relief (WebGL + carte de profondeur) et les cadeaux en dessous -->
+    <div class="scene">
+      <div class="monde">
+        <div class="lueur" aria-hidden="true"></div>
+        <div class="sol" aria-hidden="true"></div>
+        <div class="sapin" role="img" aria-label="Un sapin de Noël décoré de boules, de cannes en sucre et de lumières, avec une étoile dorée">
+          <img class="couche ombre" src="sapin.webp" alt="" draggable="false">
+          <img class="couche photo" src="sapin.webp" alt="" draggable="false">
+          <canvas class="couche relief"></canvas>
+          <div class="couche lumieres" aria-hidden="true"></div>
+          <div class="etoile" aria-hidden="true"></div>
+        </div>
+        <div class="cadeaux"></div>
+      </div>
+    </div>
+
+    <div class="bas">
+      <button class="btn btn--blanc" type="button" data-fermer>Fermer</button>
+    </div>
+  </main>
+
+  <!-- Flocons flous devant -->
+  <div class="neige neige--avant" aria-hidden="true"></div>
+
+  <!-- Ouverture d'un cadeau -->
+  <div class="ouverture" hidden>
+    <div class="voile"></div>
+    <div class="grand" aria-hidden="true">
+      <div class="rayons"></div>
+      <img class="g-ouverte" alt="" draggable="false">
+      <img class="g-boite" alt="" draggable="false">
+      <img class="g-couvercle" alt="" draggable="false">
+      <div class="etincelles"></div>
+    </div>
+    <div class="contenu" role="dialog" aria-modal="true" aria-labelledby="contenu-titre">
+      <div class="carte">
+        <div class="carte__image"></div>
+        <h2 id="contenu-titre"></h2>
+        <p class="carte__texte"></p>
+      </div>
+      <button class="btn btn--blanc" type="button" data-retour>Retour au sapin</button>
+    </div>
+  </div>
+</body>
+</html>

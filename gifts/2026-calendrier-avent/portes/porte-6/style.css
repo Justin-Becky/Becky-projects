@@ -1,0 +1,108 @@
+/* Porte 6 (22 décembre) : un grand coeur fait de petits coeurs */
+
+:root {
+  --sbg: radial-gradient(120% 80% at 50% 30%, #fffafc, #ffeef4 70%, #fde3ec);
+  --scap: #fff4f7f2;
+  --rouge: #d3123b;
+}
+
+/* La scène prend l'écran au-dessus de la légende */
+.scene {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: max(10px, env(safe-area-inset-top));
+  width: 100%;
+  height: calc(100svh - 190px);
+  max-width: none;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.scene.cliquable { cursor: pointer; }
+
+/* Le bonhomme : un trait de crayon qui se dessine tout seul */
+.trait {
+  fill: none;
+  stroke: #2b2326;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+}
+.trait.dessine { animation: dessiner var(--d, .6s) ease-out var(--delai, 0s) forwards; }
+@keyframes dessiner { to { stroke-dashoffset: 0; } }
+
+.visage, .joues, .mini-coeur {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.visage.la, .joues.la, .mini-coeur.la { opacity: 1; }
+.joues line { stroke: #ff8fab; stroke-width: 1.4; stroke-linecap: round; }
+.mini-coeur path { fill: #ffd0de; stroke: #f07a98; stroke-width: 1.6; stroke-linejoin: round; }
+.mini-coeur line { stroke: #f07a98; stroke-width: 1.1; stroke-linecap: round; }
+.mini-coeur.la { animation: flotter 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes flotter { 50% { translate: 0 -3px; rotate: -6deg; } }
+
+/* Chaque petit coeur arrive avec un petit pop */
+.pc {
+  fill: url(#rouge);
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.pc.la { animation: pop-coeur .42s var(--ease-back, cubic-bezier(.34, 1.56, .64, 1)) forwards; }
+@keyframes pop-coeur {
+  from { opacity: 0; scale: .2; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* Le grand coeur bat quand on le touche */
+.grand-coeur { transform-box: fill-box; transform-origin: center; }
+.grand-coeur.bat { animation: battement .9s ease-in-out; }
+@keyframes battement { 0%, 100% { scale: 1; } 18% { scale: 1.07; } 34% { scale: .98; } 52% { scale: 1.04; } }
+
+/* Petits coeurs qui s'envolent après un toucher */
+.envol { fill: url(#rouge); transform-box: fill-box; transform-origin: center; animation: envol 1.6s ease-out forwards; }
+@keyframes envol {
+  from { opacity: 1; translate: 0 0; scale: .6; }
+  to { opacity: 0; translate: var(--dx) var(--dy); scale: 1; rotate: var(--r); }
+}
+
+/* Le mot sous le coeur, comme dans la vidéo */
+.mot { opacity: 0; filter: blur(6px); transition: opacity 1.4s ease, filter 1.4s ease; }
+.mot.la { opacity: 1; filter: none; }
+.mot__lueur { fill: #ff8fab; opacity: .32; }
+.mot__texte {
+  font-family: var(--f-title);
+  font-size: 40px;
+  font-weight: 500;
+  fill: var(--rouge);
+  letter-spacing: .01em;
+}
+
+/* Légende */
+.porte__cap { padding-top: 34px; }
+.porte__cap h1 { font-weight: 500; font-size: clamp(24px, 6vw, 34px); }
+.signature {
+  margin: 2px 0 14px;
+  font-family: var(--f-title);
+  font-style: italic;
+  font-size: clamp(18px, 4.4vw, 26px);
+  color: #c2415f;
+}
+.coeur {
+  display: inline-block;
+  font-size: .7em;
+  color: #ff3b5c;
+  animation: battre 1.6s ease-in-out infinite;
+}
+@keyframes battre { 0%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: 1; } 45% { scale: 1.15; } }
+
+.mots {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 1.6s ease, translate 1.6s ease;
+}
+.vu .mots { opacity: 1; translate: 0 0; }

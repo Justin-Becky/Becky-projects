@@ -1,0 +1,173 @@
+/* Porte 2 (18 décembre) : « Combien tu m'aimes? », jauge d'amour et chat */
+
+:root {
+  --sbg: #fde4ec;
+  --sink: #5c1233;
+  --rose-fonce: #a8194c;
+  --rose-trait: #3d2c3e;
+}
+
+body { overflow: hidden; }
+
+/* Colonne centrale */
+.amour {
+  position: relative;
+  z-index: 1;
+  width: min(90vw, 400px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0 max(20px, env(safe-area-inset-bottom));
+}
+.amour__question {
+  font-family: var(--f-text);
+  font-weight: 900;
+  font-size: clamp(24px, 6.4vw, 32px);
+  line-height: 1.15;
+  margin: 6px 0 0;
+  color: var(--sink);
+}
+.amour__pourcent {
+  font-weight: 900;
+  font-size: clamp(32px, 9vw, 44px);
+  line-height: 1;
+  margin: 6px 0 10px;
+  color: var(--sink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le chat */
+.chat {
+  position: relative;
+  width: clamp(130px, 22svh, 190px);
+  aspect-ratio: 200 / 190;
+}
+.chat__gif, .chat__svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.chat__gif[hidden], .chat__svg[hidden] { display: none; }
+
+.chat__svg [data-pour] { display: none; }
+.chat__svg[data-etat="question"] [data-pour~="question"],
+.chat__svg[data-etat="fache"] [data-pour~="fache"],
+.chat__svg[data-etat="pleure"] [data-pour~="pleure"],
+.chat__svg[data-etat="espoir"] [data-pour~="espoir"],
+.chat__svg[data-etat="ravi"] [data-pour~="ravi"] { display: inline; }
+
+.chat__trait, .chat__trait * { fill: #fff; stroke: var(--rose-trait); stroke-width: 4; stroke-linejoin: round; }
+.chat__oreille { fill: #ffc8dd; }
+.chat__ombre { fill: #d9d2d8; }
+.chat__joue { fill: #ffc8dd; }
+.chat__oeil { fill: var(--rose-trait); }
+.chat__reflet { fill: #fff; }
+.chat__ligne { fill: none; stroke: var(--rose-trait); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.chat__ligne--epaisse { stroke-width: 5; }
+.chat__bouche { fill: #f26d8f; stroke: var(--rose-trait); stroke-width: 3.5; stroke-linejoin: round; }
+.chat__larme { fill: #9fd3ff; stroke: #5a9fd6; stroke-width: 2; }
+.chat__colere path { fill: none; stroke: var(--rose-trait); stroke-width: 4; stroke-linecap: round; }
+.chat__coeurs path { fill: #ff8fab; stroke: #d94d74; stroke-width: 2; }
+
+/* Petits mouvements doux selon l'humeur */
+.chat__svg { transform-origin: 50% 100%; }
+.chat__svg[data-etat="question"] { animation: sautille 1.4s ease-in-out infinite; }
+.chat__svg[data-etat="ravi"] { animation: sautille .8s ease-in-out infinite; }
+.chat__svg[data-etat="fache"] .chat__colere { animation: tremble .25s linear infinite; }
+.chat__svg[data-etat="pleure"] .chat__larme { animation: larme 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: top; }
+.chat__svg[data-etat="espoir"] { animation: balance 2.4s ease-in-out infinite; }
+.chat__svg[data-etat="ravi"] .chat__coeurs path { animation: flotte 1.6s ease-in-out infinite; }
+.chat__svg[data-etat="ravi"] .chat__coeurs path + path { animation-delay: .5s; }
+
+@keyframes sautille { 50% { transform: translateY(-6px); } }
+@keyframes tremble { 25% { transform: translate(1px, -1px); } 75% { transform: translate(-1px, 1px); } }
+@keyframes larme { 0% { transform: scaleY(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: scaleY(1.1); opacity: .2; } }
+@keyframes balance { 50% { transform: rotate(3deg); } }
+@keyframes flotte { 50% { transform: translateY(-8px); } }
+
+/* La jauge */
+.jauge { width: min(84vw, 360px); display: block; overflow: visible; }
+.jauge__secteurs path { stroke: var(--sbg); stroke-width: 3; }
+.jauge__coeur { fill: none; stroke: #fff; stroke-width: 2.2; opacity: .85; }
+.jauge__centre { fill: #fff; }
+.jauge__mot { font-family: var(--f-title); font-style: italic; font-weight: 500; font-size: 40px; fill: var(--sink); }
+.jauge__aiguille { transform-origin: 150px 156px; transition: transform .35s var(--ease-back); }
+.jauge__aiguille path { fill: none; stroke: var(--sink); stroke-width: 4; stroke-linecap: round; }
+.jauge__aiguille .jauge__pointe { fill: var(--sink); stroke-width: 2; stroke-linejoin: round; }
+.jauge__aiguille circle { fill: #fff; stroke: var(--sink); stroke-width: 4; }
+
+/* Le curseur en bas */
+.amour__curseur { width: min(84vw, 360px); margin: 16px 0 22px; display: block; }
+.amour__curseur input {
+  --p: 0%;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.amour__curseur input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--rose-fonce) var(--p), #f3c1d1 var(--p));
+}
+.amour__curseur input::-moz-range-track { height: 6px; border-radius: 6px; background: #f3c1d1; }
+.amour__curseur input::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--rose-fonce); }
+.amour__curseur input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--rose-fonce);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px #5c123355;
+}
+.amour__curseur input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rose-fonce);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px #5c123355;
+}
+.amour__curseur input:focus-visible { outline: 3px solid #ff8fab; outline-offset: 4px; border-radius: 8px; }
+
+/* Décos */
+.deco { position: absolute; z-index: 0; pointer-events: none; }
+.oiseaux { top: max(10px, env(safe-area-inset-top)); right: 10px; width: clamp(96px, 18vw, 150px); }
+.oiseau path, .oiseau ellipse { stroke: #d96b8c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.oiseau > path:first-child { fill: #fff; }
+.oiseau__aile, .oiseau__oeil, .oiseau__queue { fill: none; }
+.oiseau__bec { fill: #ff8fab; }
+.oiseau__joue { fill: #ffc8dd; stroke: none !important; }
+.oiseaux__coeur { fill: #ff8fab; transform-box: fill-box; transform-origin: center; animation: bat 1.6s ease-in-out infinite; }
+
+.avion { left: 4px; bottom: max(8px, env(safe-area-inset-bottom)); width: clamp(150px, 26vw, 250px); }
+.avion__trace { fill: none; stroke: #b0708a; stroke-width: 3.2; stroke-dasharray: 11 9; stroke-linecap: round; stroke-linejoin: round; }
+.avion__aile, .avion__dessus, .avion__quille { stroke: #c9668a; stroke-width: 2.4; stroke-linejoin: round; }
+.avion__dessus { fill: #f9c9d8; }
+.avion__aile { fill: #f7bfd1; }
+.avion__quille { fill: #f2a7bf; }
+.avion__oeil { fill: var(--rose-trait); }
+.avion__reflet { fill: #fff; }
+.avion__bouche { fill: none; stroke: var(--rose-trait); stroke-width: 2; stroke-linecap: round; }
+
+@keyframes bat { 50% { transform: scale(1.12); } }
+
+/* Téléphone : le bouton passe à droite pour laisser la place à l'avion */
+@media (max-width: 600px) {
+  .amour [data-fermer] { align-self: flex-end; position: relative; z-index: 1; }
+}
+
+/* Petits écrans en hauteur : on serre un peu */
+@media (max-height: 640px) {
+  .amour { padding-top: 8px; }
+  .amour__pourcent { margin-bottom: 4px; }
+  .amour__curseur { margin: 8px 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__svg, .chat__svg *, .deco * { animation: none !important; }
+  .jauge__aiguille { transition: none; }
+}

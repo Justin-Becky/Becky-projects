@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Porte 2 : Combien tu m'aimes?</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fde4ec">
+  <link rel="icon" href="../../../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../../assets/css/components.css">
+  <link rel="stylesheet" href="../commun/porte.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+
+  <!-- Décos : oiseaux qui s'embrassent (haut droite) -->
+  <svg class="deco oiseaux" viewBox="0 0 160 110" aria-hidden="true">
+    <path class="oiseaux__coeur" d="M80 30c-6-10-22-6-18 6 3 8 18 16 18 16s15-8 18-16c4-12-12-16-18-6z" />
+    <g class="oiseau">
+      <path d="M30 98c-18 0-24-18-14-30 4-5 2-12 8-18 10-10 32-8 40 6 7 12 4 26-4 34-8 7-18 8-30 8z" />
+      <path class="oiseau__aile" d="M26 82q6 6 16 4" />
+      <path class="oiseau__bec" d="M66 62l12 3-11 6z" />
+      <path class="oiseau__oeil" d="M50 60q4 3 8 0" />
+      <ellipse class="oiseau__joue" cx="48" cy="70" rx="6" ry="3.5" />
+      <path class="oiseau__queue" d="M14 72l-8-6 2 10" />
+    </g>
+    <g class="oiseau" transform="translate(160 0) scale(-1 1)">
+      <path d="M30 98c-18 0-24-18-14-30 4-5 2-12 8-18 10-10 32-8 40 6 7 12 4 26-4 34-8 7-18 8-30 8z" />
+      <path class="oiseau__aile" d="M26 82q6 6 16 4" />
+      <path class="oiseau__bec" d="M66 62l12 3-11 6z" />
+      <path class="oiseau__oeil" d="M50 60q4 3 8 0" />
+      <ellipse class="oiseau__joue" cx="48" cy="70" rx="6" ry="3.5" />
+      <path class="oiseau__queue" d="M14 72l-8-6 2 10" />
+    </g>
+  </svg>
+
+  <!-- Décos : avion en papier et sa trace en coeur (bas gauche), image fixe -->
+  <svg class="deco avion" viewBox="0 0 345 310" aria-hidden="true">
+    <path class="avion__trace" d="M120 167C125 210 170 250 220 260C180 235 175 175 205 162C225 155 243 170 243 187C245 170 262 158 283 165C310 175 300 225 220 260C245 275 290 300 337 300" />
+    <path class="avion__aile" d="M17 10L81 148L106 126Z" />
+    <path class="avion__quille" d="M17 10L106 126L118 153L129 103Z" />
+    <path class="avion__dessus" d="M17 10L172 63L129 103Z" />
+    <circle class="avion__oeil" cx="102" cy="60" r="4.4" />
+    <circle class="avion__oeil" cx="132" cy="67" r="4.4" />
+    <circle class="avion__reflet" cx="103.4" cy="58.6" r="1.4" />
+    <circle class="avion__reflet" cx="133.4" cy="65.6" r="1.4" />
+    <path class="avion__bouche" d="M112 65q4 5 9 1" />
+  </svg>
+
+  <main class="amour">
+    <!-- Le chat : un GIF s'il est dans chats/, sinon le chat dessiné en code -->
+    <div class="chat" aria-hidden="true">
+      <img class="chat__gif" alt="" hidden>
+      <svg class="chat__svg" viewBox="0 0 200 190" data-etat="question">
+        <!-- Lignes de colère -->
+        <g data-pour="fache" class="chat__colere">
+          <path d="M100 6v16M74 12l6 14M126 12l-6 14M52 26l10 10M148 26l-10 10" />
+        </g>
+        <!-- Coeurs quand il est ravi -->
+        <g data-pour="ravi" class="chat__coeurs">
+          <path d="M22 96c-4-7-16-4-13 4 2 6 13 12 13 12s11-6 13-12c3-8-9-11-13-4z" />
+          <path d="M178 92c-4-7-16-4-13 4 2 6 13 12 13 12s11-6 13-12c3-8-9-11-13-4z" />
+        </g>
+        <!-- Corps -->
+        <rect class="chat__trait" x="60" y="118" width="80" height="64" rx="30" />
+        <!-- Pattes levées (question, ravi) -->
+        <g data-pour="question ravi" class="chat__trait">
+          <ellipse cx="50" cy="126" rx="13" ry="16" transform="rotate(-25 50 126)" />
+          <ellipse cx="150" cy="126" rx="13" ry="16" transform="rotate(25 150 126)" />
+        </g>
+        <!-- Pattes en bas (les autres) -->
+        <g data-pour="fache pleure espoir" class="chat__trait">
+          <ellipse cx="80" cy="176" rx="12" ry="8" />
+          <ellipse cx="120" cy="176" rx="12" ry="8" />
+        </g>
+        <!-- Oreilles -->
+        <path class="chat__trait" d="M44 78L52 24l40 26zM156 78l-8-54-40 26z" />
+        <path class="chat__oreille" d="M56 56l3-20 18 13zM144 56l-3-20-18 13z" />
+        <!-- Tête -->
+        <ellipse class="chat__trait" cx="100" cy="86" rx="64" ry="50" />
+        <path data-pour="fache" class="chat__ombre" d="M44 72q56-46 112 0q-6-30-56-36q-50 6-56 36z" />
+        <ellipse class="chat__joue" cx="60" cy="100" rx="11" ry="6" />
+        <ellipse class="chat__joue" cx="140" cy="100" rx="11" ry="6" />
+
+        <!-- Yeux ronds et brillants -->
+        <g data-pour="question espoir">
+          <circle class="chat__oeil" cx="76" cy="84" r="10" />
+          <circle class="chat__oeil" cx="124" cy="84" r="10" />
+          <circle class="chat__reflet" cx="79" cy="80" r="3.5" />
+          <circle class="chat__reflet" cx="127" cy="80" r="3.5" />
+          <circle data-pour="espoir" class="chat__reflet" cx="72" cy="88" r="2" />
+          <circle data-pour="espoir" class="chat__reflet" cx="120" cy="88" r="2" />
+        </g>
+        <!-- Yeux à moitié fermés, l'air blasé -->
+        <g data-pour="fache">
+          <path class="chat__oeil" d="M62 82h28a14 9 0 0 1-28 0z" />
+          <path class="chat__oeil" d="M110 82h28a14 9 0 0 1-28 0z" />
+          <path class="chat__ligne chat__ligne--epaisse" d="M60 81h32M108 81h32" />
+        </g>
+        <!-- Yeux plissés qui pleurent -->
+        <g data-pour="pleure">
+          <path class="chat__ligne" d="M66 76l16 8-16 8M134 76l-16 8 16 8" />
+          <path class="chat__larme" d="M70 96q-6 14-2 30q8-2 10-14q0-8-8-16z" />
+          <path class="chat__larme" d="M130 96q6 14 2 30q-8-2-10-14q0-8 8-16z" />
+        </g>
+        <!-- Yeux en arc, tout content -->
+        <g data-pour="ravi">
+          <path class="chat__ligne" d="M64 88q12-16 24 0M112 88q12-16 24 0" />
+        </g>
+
+        <!-- Bouches -->
+        <path data-pour="question" class="chat__bouche" d="M90 100q10 18 20 0z" />
+        <path data-pour="ravi" class="chat__bouche" d="M86 98q14 26 28 0z" />
+        <path data-pour="fache espoir" class="chat__ligne" d="M90 102q5 5 10 0q5 5 10 0" />
+        <path data-pour="pleure" class="chat__ligne" d="M88 108q6-7 12 0q6 7 12 0" />
+      </svg>
+    </div>
+
+    <h1 class="amour__question" aria-live="polite">Combien tu m'aimes?</h1>
+    <p class="amour__pourcent"><span data-pourcent>0</span>&nbsp;%</p>
+
+    <!-- La jauge : les secteurs sont ajoutés par script.js -->
+    <svg class="jauge" viewBox="0 0 300 166" aria-hidden="true">
+      <g class="jauge__secteurs"></g>
+      <path class="jauge__centre" d="M78 156a72 72 0 0 1 144 0z" />
+      <text class="jauge__mot" x="150" y="128" text-anchor="middle">love</text>
+      <g class="jauge__aiguille">
+        <path d="M150 156H38" />
+        <path class="jauge__pointe" d="M30 156l14-6v12z" />
+        <circle cx="150" cy="156" r="7" />
+      </g>
+    </svg>
+
+    <label class="amour__curseur">
+      <span class="visually-hidden">Combien tu m'aimes, en pourcentage</span>
+      <input type="range" min="0" max="100" step="1" value="0">
+    </label>
+
+    <button class="btn" type="button" data-fermer>Fermer</button>
+  </main>
+</body>
+</html>

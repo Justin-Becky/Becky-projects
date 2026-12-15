@@ -1,0 +1,65 @@
+/* Base commune à toutes les pages de porte : plein écran, légende en bas, cartes */
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--sbg, linear-gradient(170deg, #e3f8ee, #fde4ef));
+  color: var(--sink, var(--c-ink));
+  display: grid;
+  place-items: center;
+}
+
+/* Fleur 3D (et sa version en caractères) */
+.porte__gl, .porte__ascii { position: absolute; inset: 0; width: 100%; height: 100%; }
+.porte__ascii { display: none; }
+
+/* Carte au centre : petit mot, coupon, photo */
+.porte__card { position: relative; z-index: 1; width: min(88vw, 440px); margin-bottom: 26vh; }
+.porte__card > * { animation: pop .7s var(--ease-back); }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+
+/* Légende en bas */
+.porte__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 60px max(5vw, 18px) max(28px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(transparent, var(--scap, #fff8fbee) 40%);
+}
+.porte__cap small { font-weight: 800; opacity: .75; }
+.porte__cap h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0; }
+.porte__cap p { opacity: .85; margin: 0 auto 16px; max-width: 46ch; }
+
+.note {
+  background: #fff;
+  border-radius: 6px 6px 22px 22px;
+  padding: 34px 28px 30px;
+  box-shadow: var(--shadow-l);
+  font-family: var(--f-title);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  rotate: -2deg;
+  background-image: repeating-linear-gradient(transparent 0 30px, #f4dde8 30px 31px);
+}
+.coupon {
+  position: relative;
+  border-radius: 20px;
+  padding: 30px 26px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffc8dd, #cdb4db);
+  box-shadow: var(--shadow-l);
+  -webkit-mask: radial-gradient(circle 14px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 14px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.coupon small { display: block; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.coupon b { display: block; font-family: var(--f-title); font-size: 30px; line-height: 1.1; margin: 8px 0; }
+.coupon span { display: inline-block; margin-top: 10px; border-top: 2px dashed #3d2c3e55; padding-top: 10px; font-size: 14px; font-weight: 700; }
+.polaroid { margin: 0; background: #fff; padding: 14px 14px 52px; box-shadow: var(--shadow-l); rotate: 2deg; }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
